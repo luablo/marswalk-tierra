@@ -1,0 +1,53 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "base",
+        "name": "Albergue temporal (ejemplo)",
+        "type": "base",
+        "description": "Punto de partida de la brigada. Ubicación de ejemplo para la demo."
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -98.0525,
+          20.1755
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "t-norte",
+        "name": "Comunidad incomunicada (ejemplo)",
+        "type": "target",
+        "description": "Comunidad al norte que quedó aislada por el deslave. Ubicación de ejemplo."
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -98.056,
+          20.205
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "t-oeste",
+        "name": "Colonia en ladera (ejemplo)",
+        "type": "target",
+        "description": "Colonia en zona de riesgo al oeste. Ubicación de ejemplo."
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -98.082,
+          20.172
+        ]
+      }
+    }
+  ]
+}

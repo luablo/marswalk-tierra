@@ -1,8 +1,8 @@
 // Archivo compartido (P2 y P3). Congelado: avisar en el chat antes de cambiarlo.
 import type { LonLat, ZoneMeta } from "./types";
 
-/** Radio medio de Marte. Nunca usar las funciones de distancia de MapLibre (asumen la Tierra). */
-export const MARS_RADIUS_M = 3_389_500;
+/** Radio medio del planeta de la zona activa. Rama modificacion-luis: Tierra (6 371 km) salvo NEXT_PUBLIC_ZONE=gale (Marte, 3 389.5 km). */
+export const MARS_RADIUS_M = (process.env.NEXT_PUBLIC_ZONE ?? "tierra") === "gale" ? 3_389_500 : 6_371_000;
 
 const RAD = Math.PI / 180;
 

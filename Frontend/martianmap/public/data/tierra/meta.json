@@ -1,0 +1,25 @@
+{
+  "width": 731,
+  "height": 723,
+  "metersPerPixel": 10.0,
+  "bounds": {
+    "west": -98.09,
+    "south": 20.145,
+    "east": -98.02,
+    "north": 20.21
+  },
+  "base": {
+    "lat": 20.1755,
+    "lon": -98.0525
+  },
+  "terrain": "terrarium",
+  "sources": [
+    "DEMO TIERRA (rama modificacion-luis). Zona: Huauchinango, Sierra Norte de Puebla, México.",
+    "Pendiente: calculada en el navegador con AWS Terrain Tiles (formato Terrarium, nivel 14; SRTM y otras fuentes) · https://registry.opendata.aws/terrain-tiles/",
+    "Mapas base: Esri World Imagery, Esri World Hillshade y OpenStreetMap",
+    "Deslave, albergue y comunidades: SIMULADOS por el equipo para la demostración (no son datos oficiales)",
+    "Modos de traslado: supuestos del equipo para la demostración"
+  ],
+  "files": {},
+  "fake": false
+}

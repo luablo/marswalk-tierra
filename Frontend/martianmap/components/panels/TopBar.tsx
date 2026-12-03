@@ -8,6 +8,7 @@ import { distanceM } from "@/lib/geo";
 import { useI18n } from "@/lib/i18n";
 import { formatDistance } from "@/lib/metrics";
 import type { LonLat, Poi, PoiType, Weather } from "@/lib/types";
+import { IS_EARTH } from "@/lib/data/zone";
 
 /** Minúsculas y sin acentos: "Geología" encuentra "geologia". */
 const fold = (s: string) => s.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
@@ -138,8 +139,8 @@ export default function TopBar({
       <div className="flex shrink-0 items-center gap-1.5">
         {/* En teléfono los chips ceden su lugar a los botones; el sol también está en "i". */}
         <span className="hidden sm:contents">
-          <Chip>SOL {weather?.sol ?? 412}</Chip>
-          <Chip>EVA 07</Chip>
+          <Chip>{IS_EARTH ? "HUAUCHINANGO, PUE." : `SOL ${weather?.sol ?? 412}`}</Chip>
+          <Chip>{IS_EARTH ? "DEMO DESLAVE" : "EVA 07"}</Chip>
         </span>
         {weather && (
           <span className="hidden lg:contents">

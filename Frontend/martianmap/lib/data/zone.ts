@@ -1,7 +1,11 @@
 // Dueño: P1 (Datos). Lee lo que hay en public/data/gale/ y lo deja listo en memoria.
 import type { NoGo, Poi, Weather, ZoneData, ZoneMeta } from "@/lib/types";
+import { slopeFromTerrarium } from "./terrarium";
 
-export const ZONE_URL = "/data/gale";
+/** Zona activa. Rama modificacion-luis: "tierra" (Huauchinango, Puebla) por defecto; NEXT_PUBLIC_ZONE=gale vuelve a Marte. */
+export const ZONE = process.env.NEXT_PUBLIC_ZONE ?? "tierra";
+export const IS_EARTH = ZONE !== "gale";
+export const ZONE_URL = `/data/${ZONE}`;
 
 async function json<T>(url: string): Promise<T | null> {
   try {
@@ -26,7 +30,7 @@ export async function loadZone(base = ZONE_URL): Promise<ZoneData> {
   const meta = await json<ZoneMeta>(`${base}/meta.json`);
   if (!meta) throw new Error(`No se pudo leer ${base}/meta.json`);
 
-  const [slope, nogo, pois, weather] = await Promise.all([
+  const [slopeFile, nogo, pois, weather] = await Promise.all([
     bytes(`${base}/slope.bin`),
     json<NoGo>(`${base}/nogo.geojson`),
     json<{ features: { properties: Omit<Poi, "lon" | "lat">; geometry: { coordinates: [number, number] } }[] }>(
@@ -34,6 +38,14 @@ export async function loadZone(base = ZONE_URL): Promise<ZoneData> {
     ),
     json<Weather>(`${base}/weather.json`),
   ]);
+
+  // Demo Tierra: sin slope.bin, la pendiente se calcula con mosaicos Terrarium (AWS).
+  const slope = slopeFile ?? (meta.terrain === "terrarium" ? await slopeFromTerrarium(meta) : null);
+
+  // Demo Tierra: ?deslave=0 muestra la situación ANTES del deslave (sin ese polígono).
+  if (nogo && typeof window !== "undefined" && new URLSearchParams(window.location.search).get("deslave") === "0") {
+    nogo.features = nogo.features.filter((f) => f.properties?.evento !== "deslave");
+  }
 
   if (slope && slope.length !== meta.width * meta.height) {
     console.warn(

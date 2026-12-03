@@ -15,6 +15,7 @@
 //     gris a 1024 px sobre 1.4°: se veían raros junto a la ortofoto.
 
 import type { Map as MlMap } from "maplibre-gl";
+import { IS_EARTH } from "@/lib/data/zone";
 
 const ESRI = "https://astro.arcgis.com/arcgis/rest/services/OnMars";
 
@@ -63,7 +64,7 @@ export interface BasemapDef {
   paintBlend: PaintValues;
 }
 
-export const BASEMAPS: Record<BasemapId, BasemapDef> = {
+const MARS_BASEMAPS: Record<BasemapId, BasemapDef> = {
   none: {
     id: "none", label: "Ninguno",
     description: "Fondo oscuro (solo capas de misión)",
@@ -106,6 +107,45 @@ export const BASEMAPS: Record<BasemapId, BasemapDef> = {
     paintBlend: { opacity: 0.5,  contrast: 0.1,  saturation: 0.15 },
   },
 };
+
+// ─── Demo Tierra (rama modificacion-luis) ─────────────────────────────────────
+// Mismos ids que Marte para no tocar el selector ni los iconos; cambian las fuentes.
+// Todos son mosaicos XYZ Web Mercator con CORS abierto.
+const EARTH_BASEMAPS: Record<BasemapId, BasemapDef> = {
+  none: MARS_BASEMAPS.none,
+  ctx: {
+    id: "ctx", label: "Satélite",
+    description: "Imagen satelital — Esri World Imagery",
+    attribution: "Esri, Maxar, Earthstar Geographics",
+    kind: "tiles",
+    tilesUrl: "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
+    minzoom: 0, maxzoom: 19,
+    paintSolo:  { opacity: 1,   contrast: 0,   saturation: 0 },
+    paintBlend: { opacity: 0.6, contrast: 0,   saturation: 0 },
+  },
+  mola: {
+    id: "mola", label: "Relieve",
+    description: "Sombreado del relieve — Esri World Hillshade",
+    attribution: "Esri, USGS, NGA, NASA",
+    kind: "tiles",
+    tilesUrl: "https://server.arcgisonline.com/ArcGIS/rest/services/Elevation/World_Hillshade/MapServer/tile/{z}/{y}/{x}",
+    minzoom: 0, maxzoom: 16,
+    paintSolo:  { opacity: 1,   contrast: 0,   saturation: 0 },
+    paintBlend: { opacity: 0.5, contrast: 0,   saturation: 0 },
+  },
+  viking: {
+    id: "viking", label: "Calles",
+    description: "Calles y caminos — OpenStreetMap",
+    attribution: "© OpenStreetMap contributors",
+    kind: "tiles",
+    tilesUrl: "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    minzoom: 0, maxzoom: 19,
+    paintSolo:  { opacity: 1,   contrast: 0,   saturation: 0 },
+    paintBlend: { opacity: 0.6, contrast: 0,   saturation: 0 },
+  },
+};
+
+export const BASEMAPS: Record<BasemapId, BasemapDef> = IS_EARTH ? EARTH_BASEMAPS : MARS_BASEMAPS;
 
 // ─── CTX: mosaicos de Esri en lon/lat ────────────────────────────────────────
 // Rejilla del servicio (tileInfo): origen (−180, 90), mosaicos de 512 px.

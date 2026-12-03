@@ -48,6 +48,8 @@ export interface ZoneMeta {
   sources: string[];
   /** true mientras sean datos sintéticos de scripts/fake-terrain.mjs */
   fake?: boolean;
+  /** Demo Tierra: "terrarium" = calcular la pendiente con mosaicos de AWS si falta slope.bin */
+  terrain?: "terrarium";
   /** Qué archivos opcionales existen (ortho.webp, slope.png, thermal.png…) */
   files?: Partial<Record<LayerId, string>>;
 }
@@ -77,7 +79,7 @@ export interface Weather {
   source: string;
 }
 
-export type NoGo = FeatureCollection<Polygon | MultiPolygon, { reason?: string }>;
+export type NoGo = FeatureCollection<Polygon | MultiPolygon, { reason?: string; evento?: string }>;
 
 /** Todo lo que P1 entrega, ya cargado en memoria (lib/data/useZone.ts). */
 export interface ZoneData {
