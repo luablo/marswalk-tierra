@@ -5,6 +5,7 @@ import { computeMetrics } from "@/lib/metrics";
 import { MODES, RESERVE_PCT } from "@/lib/modes";
 import type { LonLat, ModeId, RouteResult, ZoneData } from "@/lib/types";
 import { astarGrid, nearestFree, simplify } from "./astar-core";
+import { roadRoute } from "./roads";
 
 type Poly = Position[][];
 
@@ -67,6 +68,8 @@ function nogoMask(zone: ZoneData): Uint8Array {
   return mask;
 }
 
+// [JUSTIFICA] Aquí el DESLAVE (o una zona NO PISAR) y la pendiente se vuelven celdas bloqueadas:
+// el A* nunca pasa por ellas, por eso la ruta se recalcula y rodea el deslave.
 /** Máscara final por modo: NO PISAR o pendiente > máximo del modo. */
 function blockedMask(zone: ZoneData, slope: Uint8Array, mode: ModeId): Uint8Array {
   let perMode = blockedCache.get(zone);
@@ -116,6 +119,12 @@ export function findRoute(
 ): RouteResult {
   const m = MODES[mode];
   const { slope } = zone;
+
+  // Demo Tierra: los vehículos (4x4 y ambulancia) circulan por calles, no a campo traviesa.
+  if (mode !== "walk" && zone.roads && insideBounds(zone.meta, from) && insideBounds(zone.meta, to)) {
+    const r = roadRoute(zone, from, to, mode);
+    if (r) return r;
+  }
   const { width, height, metersPerPixel } = zone.meta;
 
   // Sin malla de pendiente todavía: comportamiento provisional.

@@ -102,6 +102,9 @@ export function nearestFree(
   return -1;
 }
 
+// [JUSTIFICA] ALGORITMO A* (búsqueda heurística informada) — base del Producto II.
+// Busca la ruta de menor TIEMPO sobre la malla de celdas. f(n) = g(n) + h(n):
+//   g(n) = tiempo real acumulado desde el inicio, h(n) = estimación hasta la meta.
 export function astarGrid(inp: GridSearchInput): GridSearchResult | null {
   const { width, height, slope, blocked, cellM, start, goal, speedKmh, maxSlopeDeg } = inp;
   if (blocked[start] || blocked[goal]) return null;
@@ -112,6 +115,7 @@ export function astarGrid(inp: GridSearchInput): GridSearchResult | null {
   const gx = goal % width;
   const gy = (goal / width) | 0;
 
+  // [JUSTIFICA] COSTO g: más pendiente = más lento (velocidad × 0.4 en la pendiente máxima).
   // Costo (min) de entrar a la celda `to` recorriendo `stepM` metros.
   const stepCost = (to: number, stepM: number) => {
     const s = Math.min(slope[to], maxSlopeDeg);
@@ -119,6 +123,8 @@ export function astarGrid(inp: GridSearchInput): GridSearchResult | null {
     return stepM / (mPerMin * f);
   };
 
+  // [JUSTIFICA] HEURÍSTICA h: distancia octil a la meta / velocidad máxima.
+  // Es ADMISIBLE (nunca sobreestima), por eso A* garantiza la ruta óptima.
   // Heurística octil / velocidad máxima: admisible.
   const h = (i: number) => {
     const dx = Math.abs((i % width) - gx);
@@ -134,6 +140,7 @@ export function astarGrid(inp: GridSearchInput): GridSearchResult | null {
   g[start] = 0;
   heap.push(h(start), start);
 
+  // [JUSTIFICA] Lista abierta = montículo mínimo por f; lista cerrada = `closed`.
   while (heap.size > 0) {
     const cur = heap.pop();
     if (closed[cur]) continue; // entrada vieja del montículo
@@ -150,6 +157,7 @@ export function astarGrid(inp: GridSearchInput): GridSearchResult | null {
         const ny = cy + dy;
         if (nx < 0 || ny < 0 || nx >= width || ny >= height) continue;
         const n = ny * width + nx;
+        // [JUSTIFICA] Celdas prohibidas (pendiente > máximo del modo o deslave/NO PISAR) no se expanden.
         if (blocked[n] || closed[n]) continue;
         const diag = dx !== 0 && dy !== 0;
         // No cortar esquinas de celdas prohibidas en diagonal.

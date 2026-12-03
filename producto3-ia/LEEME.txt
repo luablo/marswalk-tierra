@@ -1,0 +1,14 @@
+Producto III - Programas de ejecución (Luis Ángel Cárcamo Huerta, 7C)
+
+1. Crea una carpeta con tres subcarpetas: code/ (estos archivos), data/ y fig/.
+2. Copia a data/ estos archivos del repo MARSWALK
+   (Frontend/martianmap/public/data/gale/): ortho.webp, slope.bin, meta.json, pois.geojson
+3. Instala: pip install numpy scipy scikit-learn scikit-image matplotlib pillow joblib
+4. Ejecuta desde la carpeta principal, en orden:
+     python code/01_preparar_datos.py
+     PYTHONPATH=code python code/02_random_forest.py
+     PYTHONPATH=code python code/03_mlp.py
+     PYTHONPATH=code python code/04_cnn.py           (unos 8 min en CPU)
+     PYTHONPATH=code python code/05_integracion.py cnn
+     PYTHONPATH=code python code/06_figuras.py
+   En Windows (PowerShell) usa:  $env:PYTHONPATH="code"; python code/02_random_forest.py

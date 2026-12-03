@@ -23,7 +23,7 @@ Para volver a la versión de Marte sin cambiar código:
 1. Abrir `/?deslave=0`. Modo **A pie**. Buscar **Comunidad incomunicada** → ruta de unos 3.9 km que pasa por la ladera del norte.
 2. Explicar: la pendiente se calcula al momento con datos de elevación reales (AWS Terrain Tiles); el semáforo y el A* son los mismos del Producto II.
 3. Abrir `/` (con deslave). Buscar el mismo destino → la ruta **rodea la zona roja** (unos 4.5 km). En Marte esa zona era «NO PISAR»; aquí es un deslave reportado.
-4. Cambiar a **Ambulancia** (pendiente máxima 12°): el terreno es demasiado empinado, así que la app avisa «No hay ruta segura» o se queda en el punto más cercano posible. Solo la brigada a pie llega.
+4. Cambiar a **Ambulancia**: los vehículos circulan **por calles** (red vial de OpenStreetMap, `public/data/tierra/roads.json`). En `/?deslave=0` llega por calles (≈ 9.3 km, 22 min). En `/` el deslave corta el único camino: la ambulancia llega hasta ≈ 0.9 km de la comunidad y la app avisa «el resto, brigada a pie».
 5. Cerrar: el modelo de IA del Producto III serviría para marcar estas zonas automáticamente desde una imagen satelital.
 
 Resultado verificado con un A* equivalente sobre los mismos datos (a pie, pendiente máx. 25°):
@@ -37,11 +37,12 @@ Ver `public/data/tierra/vista_previa_demo.jpg`.
 | `lib/data/terrarium.ts` (nuevo) | Calcula la pendiente desde mosaicos de elevación Terrarium de AWS |
 | `lib/data/zone.ts` | Zona activa `tierra` por defecto; usa Terrarium si no hay `slope.bin`; `?deslave=0` |
 | `lib/geo.ts` | Radio de la Tierra (6 371 km) en lugar del de Marte |
+| `lib/data/roads.ts` · `lib/routing/roads.ts` (nuevos) | Red de calles OSM y A* por calles para 4x4 y ambulancia; el deslave bloquea los tramos que toca |
 | `lib/modes.ts` | Modos A pie / Vehículo 4x4 / Ambulancia (supuestos de la demo) |
 | `lib/types.ts` | Campos opcionales `terrain` y `evento` |
 | `components/map/layers/basemap.ts` | Mapas base: Satélite (Esri), Relieve (Esri) y Calles (OSM) |
 | `components/panels/TopBar.tsx` | Etiquetas «HUAUCHINANGO, PUE.» y «DEMO DESLAVE» |
-| `public/data/tierra/` (nuevo) | `meta.json`, `pois.geojson`, `nogo.geojson` (deslave) |
+| `public/data/tierra/` (nuevo) | `meta.json`, `pois.geojson`, `nogo.geojson` (deslave), `roads.json` (calles © OpenStreetMap, ODbL) |
 
 **Importante:** el deslave, el albergue y las comunidades son **simulados** para la demostración; no son datos oficiales.
 La demo necesita internet (mosaicos de elevación y mapas base).

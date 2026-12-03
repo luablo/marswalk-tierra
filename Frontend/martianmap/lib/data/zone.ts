@@ -1,6 +1,7 @@
 // Dueño: P1 (Datos). Lee lo que hay en public/data/gale/ y lo deja listo en memoria.
 import type { NoGo, Poi, Weather, ZoneData, ZoneMeta } from "@/lib/types";
 import { slopeFromTerrarium } from "./terrarium";
+import { loadRoads } from "./roads";
 
 /** Zona activa. Rama modificacion-luis: "tierra" (Huauchinango, Puebla) por defecto; NEXT_PUBLIC_ZONE=gale vuelve a Marte. */
 export const ZONE = process.env.NEXT_PUBLIC_ZONE ?? "tierra";
@@ -30,13 +31,14 @@ export async function loadZone(base = ZONE_URL): Promise<ZoneData> {
   const meta = await json<ZoneMeta>(`${base}/meta.json`);
   if (!meta) throw new Error(`No se pudo leer ${base}/meta.json`);
 
-  const [slopeFile, nogo, pois, weather] = await Promise.all([
+  const [slopeFile, nogo, pois, weather, roads] = await Promise.all([
     bytes(`${base}/slope.bin`),
     json<NoGo>(`${base}/nogo.geojson`),
     json<{ features: { properties: Omit<Poi, "lon" | "lat">; geometry: { coordinates: [number, number] } }[] }>(
       `${base}/pois.geojson`,
     ),
     json<Weather>(`${base}/weather.json`),
+    IS_EARTH ? loadRoads(base) : Promise.resolve(null),
   ]);
 
   // Demo Tierra: sin slope.bin, la pendiente se calcula con mosaicos Terrarium (AWS).
@@ -64,5 +66,6 @@ export async function loadZone(base = ZONE_URL): Promise<ZoneData> {
         lat: f.geometry.coordinates[1],
       })) ?? [],
     weather,
+    roads,
   };
 }

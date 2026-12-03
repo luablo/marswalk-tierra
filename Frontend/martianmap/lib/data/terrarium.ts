@@ -1,3 +1,4 @@
+// [JUSTIFICA] Demo Tierra: de ELEVACIÓN a PENDIENTE, el dato que usa el A*.
 // Demo Tierra (rama modificacion-luis).
 // Calcula la malla de pendiente (misma forma que slope.bin) a partir de los mosaicos
 // de elevación "Terrarium" de AWS Terrain Tiles (públicos, con CORS abierto).
@@ -84,6 +85,8 @@ export async function slopeFromTerrarium(meta: ZoneMeta, z = 14): Promise<Uint8A
     if (Number.isNaN(zc[k])) zc[k] = k % w > 0 ? zc[k - 1] : k >= w ? zc[k - w] : 0;
   }
 
+  // [JUSTIFICA] Pendiente = arctan(|gradiente|): se mide cuánto cambia la altura a
+  // izquierda/derecha y arriba/abajo de cada celda (diferencias centrales).
   // 3. Pendiente por diferencias centrales
   const midLat = ((north + south) / 2) * RAD;
   const dx = ((east - west) * RAD * EARTH_R * Math.cos(midLat)) / w;

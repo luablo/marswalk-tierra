@@ -81,6 +81,20 @@ export interface Weather {
 
 export type NoGo = FeatureCollection<Polygon | MultiPolygon, { reason?: string; evento?: string }>;
 
+/** Demo Tierra: red de calles en formato CSR (aristas de doble sentido). */
+export interface RoadGraph {
+  lon: Float64Array;
+  lat: Float64Array;
+  /** Aristas del nodo i: índices off[i] .. off[i+1]-1 */
+  off: Int32Array;
+  to: Int32Array;
+  /** Longitud del tramo en metros */
+  len: Float32Array;
+  /** Clase de calle (0 autopista … 7 terracería) */
+  cls: Uint8Array;
+  factor: Float32Array;
+}
+
 /** Todo lo que P1 entrega, ya cargado en memoria (lib/data/useZone.ts). */
 export interface ZoneData {
   meta: ZoneMeta;
@@ -89,6 +103,8 @@ export interface ZoneData {
   nogo: NoGo | null;
   pois: Poi[];
   weather: Weather | null;
+  /** Demo Tierra: calles para 4x4 y ambulancia (null si la zona no trae roads.json) */
+  roads?: RoadGraph | null;
 }
 
 // ─── Ruta (P2) ──────────────────────────────────────────────────────────────
