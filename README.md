@@ -2,206 +2,159 @@
   <img alt="Next.js 16" src="https://img.shields.io/badge/Next.js-16-000000?logo=nextdotjs&logoColor=white">
   <img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white">
   <img alt="MapLibre GL" src="https://img.shields.io/badge/MapLibre-GL-396CB2">
-  <img alt="Supabase" src="https://img.shields.io/badge/Supabase-3FCF8E?logo=supabase&logoColor=white">
+  <img alt="OpenStreetMap" src="https://img.shields.io/badge/OpenStreetMap-7EBC6F?logo=openstreetmap&logoColor=white">
+  <img alt="Python" src="https://img.shields.io/badge/Python-3-3776AB?logo=python&logoColor=white">
   <img alt="Vercel" src="https://img.shields.io/badge/Vercel-000000?logo=vercel&logoColor=white">
-  <img alt="NASA Space Apps 2026" src="https://img.shields.io/badge/NASA%20Space%20Apps-2026-0B3D91">
 </p>
 
-# MARSWALK
+# MARSWALK Tierra
 
-> 🇪🇸 Versión en español: [README.es.md](README.es.md)
-
-**The safe path across Mars, one tap away — even with gloves on.** A "Google Maps" for walking on Mars: the astronaut marks a destination, picks how to travel (on foot, open rover or pressurized rover) and the app computes the safest route over real NASA data. Danger is visible on the map and measured in what it costs: time, oxygen and radiation dose.
-
-> **Challenge:** *Interplanetary Survival Guide: Martian Map*, NASA Space Apps Challenge 2026.
+**Rutas seguras para brigadas y ambulancias cuando un deslave corta el camino.** Es la versión terrestre de MARSWALK, un planificador de rutas que hicimos para caminar en Marte. Aquí funciona en **Huauchinango, Sierra Norte de Puebla**, uno de los municipios afectados por las lluvias de octubre de 2025. Se marca un destino y se elige cómo moverse (a pie, en 4x4 o en ambulancia). La app calcula la ruta más segura con datos reales de elevación y de calles. Si se reporta un deslave, recalcula la ruta y avisa hasta dónde puede llegar un vehículo.
 
 | | |
 |---|---|
-| **Live app** | **https://martianmap-rosy.vercel.app** |
-| **Video (30 s)** | **[Watch on Google Drive](https://drive.google.com/file/d/1jNl4tkWjWRfV7VHoph0uLnI0YVjWQJjU/view?usp=sharing)** |
-| **Repository** | https://github.com/luablo/martianmap |
-| **Sources, tools and how it was built** | [RESOURCES.md](RESOURCES.md) |
+| **App en línea** | **https://marswalk-tierra.vercel.app** |
+| **Repositorio** | https://github.com/luablo/marswalk-tierra |
+| **Proyecto original (Marte)** | https://github.com/luablo/martianmap · https://martianmap-rosy.vercel.app |
+
+> Proyecto escolar: Producto III, Unidad III, Universidad Tecnológica de Puebla (UTP), grupo 7C. Se basa en el Producto II, el planificador A* de MARSWALK para Marte.
 
 ---
 
-## The problem
+## El problema
 
-Existing Mars maps were made to look at the planet from orbit, not to walk it. Mars Trek and the USGS maps are regional or global views, and nobody can plan a concrete 2–3 km walk with them. MARSWALK fills that gap with a **hyperlocal, layered view designed for an EVA** (extravehicular activity).
+Después de un deslave, la brigada necesita saber cuanto antes por dónde subir y hasta dónde llega una ambulancia. El relieve cambió, los caminos están cortados y los mapas ya no sirven. MARSWALK Tierra reúne en una sola pantalla el relieve, las calles y las zonas bloqueadas, y calcula la ruta en segundos desde un celular o una tablet.
 
-## The demo mission
+## La demostración
 
-> **Sol 412, EVA 07.** Two astronauts leave the base on the lower slopes of Mount Sharp to sample a *boxwork* ridge about 2.4 km away. They open MARSWALK and pick "Boxwork B-4". The app draws the walking route around slopes that are too steep for a suit. They switch to the open rover and the route changes on its own. When they arrive, they leave a note with a photo, and the note appears on their partner's map.
+> Una brigada sale del **albergue** en el centro de Huauchinango hacia una **comunidad del norte** que quedó incomunicada. Un deslave de unos 800 × 150 m bloquea la ladera por la que se sube normalmente.
 
-*Area: a clean crop of one HiRISE elevation model in Gale crater, where Curiosity works (137.26–137.33 °E, 4.73–4.94 °S, about 3.9 × 12.2 km). Science goal: the boxwork formations, evidence of ancient groundwater. The EVA base is an assumed point inside the area; Bradbury Landing is outside this crop.*
+| Modo | Sin deslave (`/?deslave=0`) | Con deslave (`/`) |
+|---|---|---|
+| **A pie** (por el terreno) | 3.9 km · 1 h 28 min · cruza la ladera | 4.5 km · 1 h 35 min · rodea el deslave |
+| **Ambulancia** (por calles) | 9.3 km · 22 min · riesgo bajo | 6.2 km · 16 min · riesgo **alto**: llega hasta 0.9 km de la meta |
 
-## Screenshots
+Con el deslave, la app avisa: *«El deslave corta el camino: ambulancia llega hasta 0.9 km de la meta; el resto, brigada a pie.»*
 
 <p align="center">
-  <img src="presentacion/capturas/C1-a-pie.png" alt="Walking route to Boxwork B-4 over the HiRISE image of Gale, with the metrics bar" width="85%">
-  <br><em>Walking route from the base to Boxwork B-4, around the steep (red) terrain, with its metrics.</em>
+  <img src="presentacion/capturas-tierra/antes-despues-deslave.png" alt="Ruta a pie antes y después del deslave en Huauchinango" width="90%">
+  <br><em>a) Antes del deslave la ruta sube directo por la ladera. b) Con el deslave reportado (zona «NO PISAR»), el A* lo rodea por el oeste.</em>
 </p>
 
-<table>
-  <tr>
-    <td align="center"><img src="presentacion/capturas/C2-rover-abierto.png" alt="Route by open rover to the same target" width="100%"><br><em>Same target by open rover: the route and the risk change</em></td>
-    <td align="center"><img src="presentacion/capturas/D-radiacion.png" alt="Radiation layer turned on" width="100%"><br><em>Layers: image, slope and radiation</em></td>
-  </tr>
-  <tr>
-    <td align="center"><img src="presentacion/capturas/E2-nota-guardada.png" alt="Field note with photo on the map" width="100%"><br><em>Field notes with photo and coordinates</em></td>
-    <td align="center"><img src="presentacion/capturas/H-hud.png" alt="HUD mode with only distance, risk and resource" width="100%"><br><em>HUD mode for the helmet visor</em></td>
-  </tr>
-</table>
+**Aviso:** el deslave, el albergue y las comunidades son **simulados** para la demostración. No son datos oficiales de Protección Civil.
 
-## What it does
+## Qué hace
 
-- **Safe route:** 8-neighbor A* on a 4 m-per-cell grid that minimizes **time** and never enters terrain too steep for the mode or a NO-GO zone.
-- **Three travel modes:** on foot, open rover and pressurized rover. Changing the mode recomputes the route.
-- **Layers you can toggle:** orbital image (HiRISE), slope and radiation, each labeled **MEASURED / DERIVED / ESTIMATED**, plus base maps (MRO CTX, THEMIS relief, Viking color) for context around the area.
-- **Route metrics:** distance, time, maximum slope, radiation dose (round trip), remaining resource (oxygen or battery) and overall risk.
-- **Edge cases explained:** an unreachable destination, one out of range for the mode or not enough resource shows a clear warning instead of a fake route.
-- **Built for gloves:** buttons of 56 px or more, no fine gestures or hover, and color is never the only signal (NO-GO zones have hatching and text).
-- **Field notes:** the astronaut writes on the map, with a photo, tags and coordinates, and the partner sees it in real time (Supabase). Without network, notes are kept on the device.
-- **EVA simulation:** "Start EVA" plays the trip: a dot leaves the base, follows the route, stops to sample and comes back, while mission time, dose and the remaining resource fill in live (accelerated).
-- **Spanish / English:** the ES/EN button switches the whole interface; the choice is remembered on the device.
-- **Responsive:** phone, tablet (main target) and habitat screen with the same code, plus a HUD mode.
+- **Ruta a pie por el terreno:** A* de 8 vecinos sobre una malla de 10 m (731 × 723 celdas, unos 7.3 × 7.2 km). Busca el menor tiempo y nunca entra en pendientes mayores a las del modo ni en zonas bloqueadas.
+- **Vehículos por calles:** el 4x4 y la ambulancia usan A* sobre la red vial de OpenStreetMap (10 136 nodos y 10 840 tramos). Las calles que toca el deslave quedan cortadas. La ambulancia no usa brechas ni caminos de terracería.
+- **Llegada parcial:** si el destino ya no se alcanza por calle, la ruta termina en el punto más cercano y la app indica cuántos km faltan a pie.
+- **Antes y después:** `?deslave=0` muestra el escenario sin el deslave para compararlos.
+- **Capas:** pendiente con semáforo, imagen satelital, relieve sombreado y calles.
+- **Métricas:** distancia, tiempo, riesgo y combustible restante. En las rutas por calle, la pendiente máxima aparece como «—» porque la pendiente del terreno no es la de la calle.
+- **Pensada para campo:** botones grandes, modo HUD y una interfaz que funciona en celular, tablet y pantalla grande.
 
-## How it answers the challenge
+## Modos de traslado
 
-| What the challenge asks | How we do it |
-|---|---|
-| At least 3 data types | Optical (HiRISE), topographic (HiRISE DTM), radiation (MSL RAD) and weather (MSL REMS) |
-| A route that avoids obstacles | A* with a maximum slope per mode and NO-GO polygons |
-| Safety and radiation | Dose per route and different shielding per mode |
-| Mobility in a suit | Travel modes and a limiting resource (oxygen, battery) |
-| Layered view | Layers with switches and a legend |
-| Field observations | Geolocated notes with photo, shared in real time |
+Son supuestos de la demostración, no datos oficiales. Están en [`lib/modes.ts`](Frontend/martianmap/lib/modes.ts).
 
-## NASA data used
-
-Each layer says on screen whether it is measured, derived or estimated. Exact URLs, dates and credits are in [RESOURCES.md](RESOURCES.md).
-
-| Layer | Source | Label |
-|---|---|---|
-| Orbital image | MRO **HiRISE** orthoimage PSP_001488_1750 (RED) | MEASURED |
-| Slope | **HiRISE DTM** DTEEC_001488_1750, 1 m/px, slope computed by us at 4 m per cell | DERIVED |
-| Radiation | **MSL RAD**: about 0.67 mSv/day at the surface (Hassler et al., 2014) | MEASURED (rate) · ESTIMATED (dose per route) |
-| Weather of the sol | **MSL REMS**, sol 412: −70 / 0 °C, 875 Pa, UV | MEASURED |
-| Base maps | **MRO CTX** (Esri OnMars), **Mars Odyssey THEMIS** IR Day and **Viking** MDIM 2.1 colorized (USGS Astrogeology) | context |
-
-## Assumptions and limitations
-
-These numbers **are team assumptions, not NASA data**. They live in one file, [`lib/modes.ts`](Frontend/martianmap/lib/modes.ts).
-
-| | On foot | Open rover | Pressurized rover |
+| | A pie | Vehículo 4x4 | Ambulancia |
 |---|---|---|---|
-| Maximum slope | 15° | 25° | 18° |
-| Speed on flat ground | 3 km/h | 10 km/h | 14 km/h |
-| Range | 2 km | 20 km | 100 km |
-| Limiting resource | Suit oxygen (8 h) | Battery (4 h) | Autonomy (72 h) |
-| Shielding factor | 1.0 | 1.0 | 0.5 |
+| Por dónde va | Terreno (malla de pendiente) | Calles OSM | Calles OSM, sin terracería |
+| Pendiente máxima | 25° | 20° | 12° |
+| Velocidad en plano | 4 km/h | 20 km/h | 30 km/h |
 
-- **Real speed** = flat speed × (1 − 0.6 × slope / maximum slope).
-- **Dose** = 0.67 mSv/day × route time (round trip) × shielding factor. An EVA of about 100 min gives around 0.05 mSv.
-- **Resource** = 100 % − (round-trip time / autonomy), with a minimum reserve of 20 % on return.
-- **Overall risk (LOW / MEDIUM / HIGH):** goes up if the route is out of the mode's range, leaves less than 20 % reserve or exceeds the maximum slope.
-- **Known limitations:** the dose per route is an estimate from an average rate, not a measurement at each point; NO-GO zones were drawn by hand; the speed model is a simplification; the notes database has open policies (hackathon only, no login).
-- If `public/data/gale/meta.json` says `"fake": true`, that area uses **synthetic terrain** from `scripts/fake-terrain.mjs` instead of real data.
+## Datos
 
-## How the route works
+| Capa | Fuente |
+|---|---|
+| Elevación y pendiente | **AWS Terrain Tiles** (Terrarium, nivel 14). La pendiente se calcula en el navegador al abrir la app. |
+| Calles | **OpenStreetMap** © colaboradores de OpenStreetMap, licencia ODbL. Están en `public/data/tierra/roads.json`. |
+| Imagen satelital | **Esri World Imagery** |
+| Relieve sombreado | **Esri World Hillshade** |
+| Albergue, comunidades y deslave | Simulados. Están en `public/data/tierra/pois.geojson` y `nogo.geojson`. |
+
+## Inteligencia artificial: detectar laderas peligrosas (Producto III)
+
+La carpeta [`producto3-ia/`](producto3-ia) tiene los programas que clasifican parches de imagen satelital en **Seguro, Precaución o Peligroso** según su pendiente. El objetivo es que, más adelante, el modelo marque solo las zonas de riesgo después de un desastre.
+
+| Programa | Técnica |
+|---|---|
+| `02_random_forest.py` | Aprendizaje automático: Random Forest con 37 características de textura (Sobel, LBP y GLCM) |
+| `03_mlp.py` | Aprendizaje profundo: red neuronal densa de 3 capas ocultas (256-128-64) |
+| `04_cnn.py` + `cnn_numpy.py` | Red neuronal convolucional programada desde cero en NumPy, con retropropagación verificada |
+| `05_integracion.py` | Usa el mapa de peligro del modelo como costo en el A* |
+
+La CNN obtuvo el mejor resultado. Los modelos se entrenaron con datos HiRISE del cráter Gale (Marte, Producto II); para usarlos en la Tierra hay que reentrenarlos con imágenes terrestres. Las instrucciones están en [`LEEME.txt`](producto3-ia/LEEME.txt) y la parte del código que justifica cada algoritmo está en [`GUIA_JUSTIFICACION.md`](producto3-ia/GUIA_JUSTIFICACION.md).
+
+## Cómo funciona la ruta
 
 ```
-cost(cell) = distance / real_speed(slope, mode)
+A pie:      costo(celda) = distancia / velocidad_real(pendiente, modo)
+Vehículos:  costo(tramo) = longitud / (velocidad × factor_de_tipo_de_calle)
 ```
 
-The A* runs in a **Web Worker**, so the interface never freezes. Cells steeper than the mode's maximum, or inside a NO-GO polygon, are impassable. Distances use the **radius of Mars (3,389.5 km)**, never the map library's functions, which assume Earth.
+El A* corre en un **Web Worker** para que la interfaz no se congele. Las distancias usan el radio de la Tierra (6 371 km). Los archivos clave están marcados con comentarios `[JUSTIFICA]`:
 
-## Architecture
-
-```
-NASA HiRISE DTM + orthoimage
-        │  data-pipeline/ (Python: crop, slope, export)
-        ▼
-public/data/gale/  (static files: slope grid, image, points, NO-GO zones, weather)
-        │
-        ▼
-Next.js app in the browser ── MapLibre map and layers
-        │                    └─ A* in a Web Worker → metrics
-        ▼
-Supabase (notes, realtime, photos)        Vercel (hosting, publishes main)
-```
+| Archivo | Qué hace |
+|---|---|
+| [`lib/routing/astar-core.ts`](Frontend/martianmap/lib/routing/astar-core.ts) | A* sobre la malla de pendiente, con heurística octil |
+| [`lib/routing/roads.ts`](Frontend/martianmap/lib/routing/roads.ts) | A* sobre la red de calles; cortes por deslave y llegada parcial |
+| [`lib/routing/astar.ts`](Frontend/martianmap/lib/routing/astar.ts) | Elige terreno o calles según el modo y bloquea las zonas «NO PISAR» |
+| [`lib/data/terrarium.ts`](Frontend/martianmap/lib/data/terrarium.ts) | Calcula la pendiente a partir de los mosaicos de elevación |
+| [`lib/data/roads.ts`](Frontend/martianmap/lib/data/roads.ts) | Carga las calles en un grafo compacto (CSR) |
 
 ```
 .
-├─ data-pipeline/            # Python: crop, compute slope and export
-├─ Frontend/martianmap/      # Next.js 16 + Tailwind 4 app
-│  ├─ app/                   # Page and global styles
-│  ├─ components/            # Map, panels and UI components
-│  ├─ lib/                   # types, geo, modes, metrics, routing, notes
-│  ├─ scripts/               # data check, synthetic terrain and route tests
-│  └─ public/data/gale/      # Layers and data for the area
-├─ supabase/schema.sql       # Notes database (tables, realtime, photo bucket)
-└─ presentacion/             # Video script, subtitles and screenshots
+├─ Frontend/martianmap/          # App Next.js 16 + MapLibre
+│  ├─ lib/routing/               # A* (terreno y calles)
+│  ├─ lib/data/                  # Zona, pendiente (Terrarium) y calles
+│  ├─ public/data/tierra/        # Datos de Huauchinango
+│  ├─ public/data/gale/          # Datos de Marte (proyecto original)
+│  └─ DEMO_TIERRA.md             # Guion de la demostración
+├─ producto3-ia/                 # Programas de aprendizaje automático, profundo y CNN
+├─ data-pipeline/                # Python: recorte y pendiente (versión Marte)
+└─ presentacion/                 # Capturas
 ```
 
-## Run it
+## Correrla
 
-You need **Node.js 20.9 or newer**.
+Necesitas **Node.js 20.9 o más nuevo** e internet (los mosaicos de elevación y los mapas base se descargan al usarla).
 
 ```bash
-git clone https://github.com/luablo/martianmap.git
-cd martianmap/Frontend/martianmap
+git clone https://github.com/luablo/marswalk-tierra.git
+cd marswalk-tierra/Frontend/martianmap
 npm install
 npm run dev
 ```
 
-Open <http://localhost:3000>.
+Abre <http://localhost:3000> (con deslave) o <http://localhost:3000/?deslave=0> (antes del deslave). El guion de 2 minutos está en [`DEMO_TIERRA.md`](Frontend/martianmap/DEMO_TIERRA.md).
 
-**Field notes (optional).** Create a `.env.local` file with your Supabase project keys and run [`supabase/schema.sql`](supabase/schema.sql) in its SQL Editor. Without keys the app still works and notes are saved in the browser (`localStorage`).
-
-```bash
-NEXT_PUBLIC_SUPABASE_URL=your-url
-NEXT_PUBLIC_SUPABASE_ANON_KEY=your-anon-key
-```
-
-**Production.** `npm run build` first checks the data files against the contract in `lib/types.ts` (`npm run check-data`) and stops if they are broken. Every merge to `main` is published automatically on Vercel.
+**Volver a la versión de Marte** sin cambiar código:
 
 ```bash
-npm run build
-npm start
+NEXT_PUBLIC_ZONE=gale npm run dev
+# PowerShell: $env:NEXT_PUBLIC_ZONE="gale"; npm run dev
 ```
 
-**If Windows says "is not a valid Win32 application"** (the SWC binary is damaged), reinstall it or start with Webpack: `npm run dev -- --webpack`.
+**Notas de campo (opcional).** Las notas compartidas usan Supabase. Sin claves en `.env.local`, la app funciona igual y las notas se guardan solo en el navegador.
 
-## Tests
+**Producción.** `npm run build` revisa primero los archivos de datos (`npm run check-data`). En Vercel, el proyecto usa `Frontend/martianmap` como Root Directory y cada push a `main` se publica solo.
 
-```bash
-npx tsc --noEmit                      # types
-npm run check-data                    # data files match the contract
-npx tsx scripts/test-astar.ts         # A* goes around a wall through a gap
-npx tsx scripts/test-route.ts         # full route in the three modes
-```
+## Limitaciones
 
-`test-route.ts` prints PASS or FAIL per mode, with distance, time, maximum slope, dose, resource and risk.
+- El deslave, el albergue y las comunidades son simulados; la zona bloqueada se marca a mano.
+- La pendiente de los mosaicos tiene la resolución de los modelos de elevación públicos y no refleja cambios recientes del terreno.
+- Las calles son una foto de OpenStreetMap; no se actualizan solas.
+- Los modelos de IA se entrenaron con datos de Marte y todavía no están conectados a la app.
 
-## Use of artificial intelligence
+## Uso de inteligencia artificial
 
-This project was developed with the help of **Claude** (Anthropic), an AI assistant. We used it to:
+La adaptación a la Tierra, la red de calles, los programas de IA y este README se hicieron con ayuda de **Claude** (Anthropic). Las decisiones, las pruebas y el resultado final son responsabilidad del autor.
 
-- write and review code (for example, the A* route engine, the Web Worker and the metrics);
-- write documentation, such as this README;
-- plan the work, deploy the app and fix errors during the hackathon.
+## Créditos
 
-Design decisions, data choices and testing were the team's, and the team is responsible for the final result. Screenshots come from the real app; no images were generated with AI. The demo video was put together with AI assistance (its animation code was written with Claude) and carries a visible "Generated with AI assistance" label in the top-left corner; its screenshots come from the real app and the voice is the team's own.
+**Producto III (versión Tierra):** Luis Angel Carcamo Huerta.
 
-## Team
+**MARSWALK original (Marte):** Julieta Rodriguez Cid, Fernanda De Jesus Gonzalez, Julio Cesar Trinidad Garcia y Luis Angel Carcamo Huerta.
 
-| Role | Person |
-|---|---|
-| Data | Julieta Rodriguez Cid |
-| Route | Fernanda De Jesus Gonzalez |
-| Map | Julio Cesar Trinidad Garcia |
-| Interface and story | Luis Angel Carcamo Huerta |
-
-## Credits
-
-Data from NASA/JPL-Caltech, NASA/University of Arizona (HiRISE), NASA/JPL/MSSS (CTX) and the USGS Astrogeology Science Center. MSL RAD and MSL REMS via NASA's Planetary Data System. CTX base map tiles served by Esri Living Atlas (OnMars). This project is not affiliated with or endorsed by NASA.
+Elevación: AWS Terrain Tiles (Mapzen/Tilezen, derivados de SRTM y otras fuentes públicas). Calles © colaboradores de OpenStreetMap (ODbL). Imagen y relieve: Esri, Maxar, Earthstar Geographics y la comunidad de usuarios de GIS. Datos de Marte: NASA/JPL-Caltech y University of Arizona (HiRISE). Este proyecto no está afiliado a NASA ni a Protección Civil.
