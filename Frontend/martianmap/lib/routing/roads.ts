@@ -6,7 +6,6 @@
 // cercano posible y la app avisa que el resto es a pie.
 import { computeMetrics } from "@/lib/metrics";
 import { MODES } from "@/lib/modes";
-import { lonLatToCell } from "@/lib/geo";
 import type { LonLat, ModeId, NoGo, RoadGraph, RouteResult, ZoneData } from "@/lib/types";
 
 const RAD = Math.PI / 180;
@@ -136,12 +135,9 @@ export function roadRoute(zone: ZoneData, from: LonLat, to: LonLat, mode: ModeId
   for (let i = 1; i < path.length; i++) distanceM += distM(path[i - 1], path[i]);
   const timeMin = cost[end] + (distM(from, path[1] ?? from) + (reached ? distM(goal, to) : 0)) / (mPerMin * 0.3);
 
-  // Pendiente máxima que se cruza sobre la calle (solo informativa).
-  let maxS = 0;
-  if (zone.slope) {
-    for (const p of path) { const [c, r] = lonLatToCell(zone.meta, p); maxS = Math.max(maxS, zone.slope[r * zone.meta.width + c]); }
-  }
-  const metrics = computeMetrics(distanceM, m, maxS, timeMin);
+  // En calles no se reporta pendiente: el relieve de 30 m mezcla la ladera junto a la
+  // calle con la calle misma y daría valores engañosos (la tarjeta muestra «—»).
+  const metrics = computeMetrics(distanceM, m, null, timeMin);
 
   const warning = reached
     ? undefined
